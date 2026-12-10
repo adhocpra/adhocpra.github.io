@@ -419,7 +419,7 @@ footer{background:var(--ink);border-top:1px solid rgba(255,255,255,.06);padding:
         </div>
       </div>
       <div class="metric-grid rv">
-        <div class="metric"><div class="num" data-count="100000">0</div><div class="lbl">Rows · largest pipeline</div></div>
+        <div class="metric"><div class="num" data-count="8000000">0</div><div class="lbl">Rows · daily pipeline volume</div></div>
         <div class="metric"><div class="num" data-count="3">0</div><div class="lbl">Projects shipped</div></div>
         <div class="metric"><div class="num" data-count="3">0</div><div class="lbl">Years experience</div></div>
         <div class="metric"><div class="num" data-count="2">0</div><div class="lbl">Industries worked</div></div>
@@ -601,10 +601,10 @@ footer{background:var(--ink);border-top:1px solid rgba(255,255,255,.06);padding:
           <div class="tl-top"><span class="tl-role">Data Engineer</span><span class="tl-where">Remote · Dec 2025 – Present</span></div>
           <div class="tl-org">Capital One</div>
           <ul>
-            <li>AWS-native ETL/ELT pipelines integrating 6 source systems into analytics-ready datasets for risk and finance reporting</li>
-            <li>Reusable PySpark frameworks cut duplicate effort by ~30% and Spark runtimes by ~35%</li>
-            <li>Automated data-quality checks catch anomalies before regulated reports, reducing data-quality issues by ~30%</li>
-            <li>Tableau and Power BI dashboards and KPI reporting for finance and risk stakeholders</li>
+            <li>Built ~15 AWS ETL/ELT pipelines (S3, Glue, Lambda, PySpark on EMR) with dbt into Redshift — 6 source systems, each with its own schema and delivery cadence, into ~50 analytics-ready tables for risk and finance reporting</li>
+            <li>Replaced per-pipeline copies with shared PySpark modules and dbt models in Airflow (~15 DAGs) — a fix lands once and holds across every pipeline, and the full DAG set lands by 10:00 AM</li>
+            <li>Shift-left data quality: ~80 automated checks in Python/SQL across all six source systems, tested in Docker through Jenkins CI/CD — failing records quarantined before regulated reports</li>
+            <li>~20 Tableau and Power BI dashboards consolidating finance and risk KPIs into one recurring view</li>
             <li>Modernized 5 legacy processes into scalable, maintainable data platform patterns</li>
           </ul>
         </div>
@@ -612,13 +612,14 @@ footer{background:var(--ink);border-top:1px solid rgba(255,255,255,.06);padding:
       <div class="tl rv">
         <div class="tl-dot"></div>
         <div class="tl-card">
-          <div class="tl-top"><span class="tl-role">Data Engineer</span><span class="tl-where">Remote · Mar 2020 – Jan 2023</span></div>
+          <div class="tl-top"><span class="tl-role">Junior Data Engineer</span><span class="tl-where">Remote · Mar 2020 – Jan 2023</span></div>
           <div class="tl-org">Kaiser Permanente</div>
           <ul>
-            <li>Azure Data Factory + Databricks pipelines for Epic EHR, claims, and provider data from 5 systems</li>
-            <li>Cut scheduled load times by ~35% and made dashboard queries ~35% faster through partitioning and incremental loading</li>
-            <li>Monitoring, logging, and automated failure recovery reduced manual interventions by ~40%</li>
+            <li>Azure Data Factory + Databricks pipelines consolidating 5 systems — Epic EHR, claims, and provider data — into a medallion layer of ~40 tables refreshing 4–7M rows a day, governed in Unity Catalog</li>
+            <li>Dimensional models on partitioned, incrementally loaded Delta Lake tables — dashboards read daily partitions instead of full historical tables</li>
+            <li>Reworked scheduled loads from full reloads to incremental, partition-based runs, with monitoring, logging, and automated failure recovery — failures rerun or alert on their own</li>
             <li>Migrated 8 legacy data flows to a scalable cloud-based architecture</li>
+            <li>Profiled and validated patient, claims, and provider datasets; documented transformation logic and lineage so data-quality issues trace back to their source system</li>
           </ul>
         </div>
       </div>
@@ -634,14 +635,14 @@ footer{background:var(--ink);border-top:1px solid rgba(255,255,255,.06);padding:
     <div class="edu rv">
       <div>
         <h3>Northwestern Oklahoma State University</h3>
-        <div class="deg">B.S. Computer Science · Accounting Minor · Alva, Oklahoma</div>
+        <div class="deg">B.S. Computer Science · Accounting Minor · summa cum laude · Alva, Oklahoma</div>
         <div class="edu-badges">
           <span class="ebadge eb-blue"><i class="fa-solid fa-code"></i> Computer Science</span>
           <span class="ebadge eb-orange"><i class="fa-solid fa-calculator"></i> Accounting Minor</span>
           <span class="ebadge eb-teal"><i class="fa-regular fa-calendar"></i> Jan 2023 – Dec 2026</span>
         </div>
       </div>
-      <div class="edu-gpa"><b>Dec 2026</b><small>Graduated</small></div>
+      <div class="edu-gpa"><b>3.9</b><small>GPA · summa cum laude</small></div>
     </div>
   </div>
 </section>
@@ -691,6 +692,17 @@ footer{background:var(--ink);border-top:1px solid rgba(255,255,255,.06);padding:
     <h2 class="h2">Writing — data engineering, in practice</h2>
     <p class="sub">Short explainers from real pipeline work, published on LinkedIn.</p>
     <div class="rv">
+      <a class="wrow" href="https://www.linkedin.com/feed/update/urn:li:activity:7536445048754688000/" target="_blank" rel="noopener"><span class="wdate">Dec 9, 2026</span><span class="wtitle">Schema compatibility checks in CI: catch breaking changes before merge</span><span class="warrow">↗</span></a>
+      <a class="wrow" href="https://www.linkedin.com/posts/pravatadhikari_nwosu-classof2026-computerscience-activity-7536132103118258177-7FuS" target="_blank" rel="noopener"><span class="wdate">Dec 8, 2026</span><span class="wtitle">NWOSU Class of 2026 — B.S. Computer Science, summa cum laude</span><span class="warrow">↗</span></a>
+      <a class="wrow" href="https://www.linkedin.com/feed/update/urn:li:activity:7532822004035534848/" target="_blank" rel="noopener"><span class="wdate">Nov 29, 2026</span><span class="wtitle">Schema evolution: change the schema without breaking downstream</span><span class="warrow">↗</span></a>
+      <a class="wrow" href="https://www.linkedin.com/feed/update/urn:li:activity:7532459400720961536/" target="_blank" rel="noopener"><span class="wdate">Nov 28, 2026</span><span class="wtitle">Data lineage: trace a Gold metric back to its source</span><span class="warrow">↗</span></a>
+      <a class="wrow" href="https://www.linkedin.com/feed/update/urn:li:activity:7532097415508701185/" target="_blank" rel="noopener"><span class="wdate">Nov 27, 2026</span><span class="wtitle">Regression checks: turn the postmortem fix into a guardrail</span><span class="warrow">↗</span></a>
+      <a class="wrow" href="https://www.linkedin.com/feed/update/urn:li:activity:7531734890883579906/" target="_blank" rel="noopener"><span class="wdate">Nov 26, 2026</span><span class="wtitle">Blameless postmortems: ask why five times, blame the system</span><span class="warrow">↗</span></a>
+      <a class="wrow" href="https://www.linkedin.com/feed/update/urn:li:activity:7531372822284132352/" target="_blank" rel="noopener"><span class="wdate">Nov 25, 2026</span><span class="wtitle">Alerting: page on symptoms, name the blast radius</span><span class="warrow">↗</span></a>
+      <a class="wrow" href="https://www.linkedin.com/feed/update/urn:li:activity:7531009820536061952/" target="_blank" rel="noopener"><span class="wdate">Nov 24, 2026</span><span class="wtitle">Data observability: freshness, volume, schema — catch silent failures</span><span class="warrow">↗</span></a>
+      <a class="wrow" href="https://www.linkedin.com/feed/update/urn:li:activity:7530647691857494016/" target="_blank" rel="noopener"><span class="wdate">Nov 23, 2026</span><span class="wtitle">Incremental loading: watermark + MERGE, process only what changed</span><span class="warrow">↗</span></a>
+      <a class="wrow" href="https://www.linkedin.com/feed/update/urn:li:activity:7530286116349038592/" target="_blank" rel="noopener"><span class="wdate">Nov 22, 2026</span><span class="wtitle">Airflow DAG design: dependencies, not clocks</span><span class="warrow">↗</span></a>
+      <a class="wrow" href="https://www.linkedin.com/feed/update/urn:li:activity:7529942448303960064/" target="_blank" rel="noopener"><span class="wdate">Nov 21, 2026</span><span class="wtitle">Star schema: one fact, dimensions around it, grain is the contract</span><span class="warrow">↗</span></a>
       <a class="wrow" href="https://www.linkedin.com/feed/update/urn:li:activity:7529561685939036160/" target="_blank" rel="noopener"><span class="wdate">Nov 20, 2026</span><span class="wtitle">Window functions: dedupe with ROW_NUMBER() and keep exactly one copy</span><span class="warrow">↗</span></a>
       <a class="wrow" href="https://www.linkedin.com/feed/update/urn:li:share:7529199583076331520/" target="_blank" rel="noopener"><span class="wdate">Nov 19, 2026</span><span class="wtitle">Point-in-time correct joins: match each fact to the dimension version valid at event time</span><span class="warrow">↗</span></a>
       <a class="wrow" href="https://www.linkedin.com/feed/update/urn:li:activity:7528837221731319809/" target="_blank" rel="noopener"><span class="wdate">Nov 18, 2026</span><span class="wtitle">SCD Type 2: keep history, don't overwrite — versioned dimensions with effective dates</span><span class="warrow">↗</span></a>
