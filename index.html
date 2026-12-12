@@ -420,7 +420,7 @@ footer{background:var(--ink);border-top:1px solid rgba(255,255,255,.06);padding:
       </div>
       <div class="metric-grid rv">
         <div class="metric"><div class="num" data-count="8000000">0</div><div class="lbl">Rows · daily pipeline volume</div></div>
-        <div class="metric"><div class="num" data-count="3">0</div><div class="lbl">Projects shipped</div></div>
+        <div class="metric"><div class="num" data-count="10">0</div><div class="lbl">Projects shipped</div></div>
         <div class="metric"><div class="num" data-count="3">0</div><div class="lbl">Years experience</div></div>
         <div class="metric"><div class="num" data-count="2">0</div><div class="lbl">Industries worked</div></div>
       </div>
@@ -533,28 +533,80 @@ footer{background:var(--ink);border-top:1px solid rgba(255,255,255,.06);padding:
         </div>
       </article>
 
-      <article class="pcard rv" data-cats="cloud">
-        <div class="pcard-strip grad-e"><span class="picon"><i class="fa-solid fa-cloud"></i></span> 05/aws-warehouse · planned</div>
+      <article class="pcard rv" data-cats="cloud pipelines">
+        <div class="pcard-strip grad-e"><span class="picon"><i class="fa-solid fa-snowflake"></i></span> 05/snowflake-medallion · runbook-ready</div>
         <div class="pcard-body">
-          <h3>AWS Analytics Warehouse</h3>
-          <p>Planned: serverless analytics warehouse — Glue catalogs raw data in S3, Athena queries it in place, Redshift serves curated marts for reporting.</p>
-          <div class="ptags"><span class="ptag">Glue</span><span class="ptag">Athena</span><span class="ptag">Redshift</span><span class="ptag">S3</span></div>
+          <h3>Snowflake Claims Medallion</h3>
+          <p>Medallion pipeline on Snowflake: synthetic healthcare claims landed with COPY INTO, shift-left validation, dbt transforms, streams + tasks for incremental freshness — least-privilege RBAC and a resource monitor capping spend.</p>
+          <div class="ptags"><span class="ptag">Snowflake</span><span class="ptag">dbt</span><span class="ptag">Streams &amp; Tasks</span><span class="ptag">RBAC</span></div>
           <div class="pcard-foot">
-            <a href="https://github.com/adhocpra/Data-Engineering-Projects" target="_blank" rel="noopener" class="demo-btn" style="text-decoration:none"><i class="fa-solid fa-arrow-up-right-from-square"></i> Follow the Series</a>
-            <a href="https://github.com/adhocpra/Data-Engineering-Projects" target="_blank" rel="noopener" class="gh-btn" aria-label="Source on GitHub"><i class="fa-brands fa-github"></i></a>
+            <a href="https://github.com/adhocpra/Data-Engineering-Projects/tree/main/05-snowflake-medallion" target="_blank" rel="noopener" class="demo-btn" style="text-decoration:none"><i class="fa-solid fa-arrow-up-right-from-square"></i> View the Project</a>
+            <a href="https://github.com/adhocpra/Data-Engineering-Projects/tree/main/05-snowflake-medallion" target="_blank" rel="noopener" class="gh-btn" aria-label="Source on GitHub"><i class="fa-brands fa-github"></i></a>
           </div>
         </div>
       </article>
 
       <article class="pcard rv" data-cats="streaming">
-        <div class="pcard-strip grad-f"><span class="picon"><i class="fa-solid fa-bolt"></i></span> 06/kafka-streaming · planned</div>
+        <div class="pcard-strip grad-f"><span class="picon"><i class="fa-solid fa-bolt"></i></span> 06/kafka-streaming · complete</div>
         <div class="pcard-body">
-          <h3>Kafka Streaming Pipeline</h3>
-          <p>Planned: real-time transaction stream with windowed aggregations into Delta Lake — the streaming layer that completes the batch + real-time picture.</p>
-          <div class="ptags"><span class="ptag">Kafka</span><span class="ptag">Structured Streaming</span><span class="ptag">Delta Lake</span></div>
+          <h3>Kafka + Spark Streaming</h3>
+          <p>Real-time claim-event stream: producer → Kafka → Spark Structured Streaming → Delta medallion, with watermarking, deduplication, schema evolution, and a dead-letter path. Verified run reconciles exactly: 625 deliveries → 582 silver rows, 25 duplicates dropped, 18 dead-lettered.</p>
+          <div class="ptags"><span class="ptag">Kafka</span><span class="ptag">Structured Streaming</span><span class="ptag">Delta Lake</span><span class="ptag">Docker</span></div>
           <div class="pcard-foot">
-            <a href="https://github.com/adhocpra/Data-Engineering-Projects" target="_blank" rel="noopener" class="demo-btn" style="text-decoration:none"><i class="fa-solid fa-arrow-up-right-from-square"></i> Follow the Series</a>
-            <a href="https://github.com/adhocpra/Data-Engineering-Projects" target="_blank" rel="noopener" class="gh-btn" aria-label="Source on GitHub"><i class="fa-brands fa-github"></i></a>
+            <a href="https://github.com/adhocpra/Data-Engineering-Projects/tree/main/06-kafka-streaming" target="_blank" rel="noopener" class="demo-btn" style="text-decoration:none"><i class="fa-solid fa-arrow-up-right-from-square"></i> View the Project</a>
+            <a href="https://github.com/adhocpra/Data-Engineering-Projects/tree/main/06-kafka-streaming" target="_blank" rel="noopener" class="gh-btn" aria-label="Source on GitHub"><i class="fa-brands fa-github"></i></a>
+          </div>
+        </div>
+      </article>
+
+      <article class="pcard rv" data-cats="cloud">
+        <div class="pcard-strip grad-a"><span class="picon"><i class="fa-solid fa-cubes"></i></span> 07/terraform-aws-pipeline · complete</div>
+        <div class="pcard-body">
+          <h3>Terraform AWS Pipeline</h3>
+          <p>AWS data pipeline as code: S3 lake zones, least-privilege IAM, a Glue transform job, and Redshift Serverless — composed from reusable modules, remote-state ready. terraform fmt + validate passing.</p>
+          <div class="ptags"><span class="ptag">Terraform</span><span class="ptag">AWS</span><span class="ptag">Glue</span><span class="ptag">Redshift</span></div>
+          <div class="pcard-foot">
+            <a href="https://github.com/adhocpra/Data-Engineering-Projects/tree/main/07-terraform-aws-pipeline" target="_blank" rel="noopener" class="demo-btn" style="text-decoration:none"><i class="fa-solid fa-arrow-up-right-from-square"></i> View the Project</a>
+            <a href="https://github.com/adhocpra/Data-Engineering-Projects/tree/main/07-terraform-aws-pipeline" target="_blank" rel="noopener" class="gh-btn" aria-label="Source on GitHub"><i class="fa-brands fa-github"></i></a>
+          </div>
+        </div>
+      </article>
+
+      <article class="pcard rv" data-cats="cloud">
+        <div class="pcard-strip grad-b"><span class="picon"><i class="fa-solid fa-cloud"></i></span> 08/fabric-lakehouse · runbook-ready</div>
+        <div class="pcard-body">
+          <h3>Microsoft Fabric Lakehouse</h3>
+          <p>Medallion lakehouse on Microsoft Fabric: Data Factory ingestion, PySpark bronze → silver → gold notebooks with DQ quarantine, OneLake shortcuts, and a Direct Lake Power BI semantic model.</p>
+          <div class="ptags"><span class="ptag">Microsoft Fabric</span><span class="ptag">PySpark</span><span class="ptag">Data Factory</span><span class="ptag">Power BI</span></div>
+          <div class="pcard-foot">
+            <a href="https://github.com/adhocpra/Data-Engineering-Projects/tree/main/08-fabric-lakehouse" target="_blank" rel="noopener" class="demo-btn" style="text-decoration:none"><i class="fa-solid fa-arrow-up-right-from-square"></i> View the Project</a>
+            <a href="https://github.com/adhocpra/Data-Engineering-Projects/tree/main/08-fabric-lakehouse" target="_blank" rel="noopener" class="gh-btn" aria-label="Source on GitHub"><i class="fa-brands fa-github"></i></a>
+          </div>
+        </div>
+      </article>
+
+      <article class="pcard rv" data-cats="cloud pipelines">
+        <div class="pcard-strip grad-c"><span class="picon"><i class="fa-solid fa-chart-column"></i></span> 09/bigquery-medallion · runbook-ready</div>
+        <div class="pcard-body">
+          <h3>BigQuery + dbt Medallion</h3>
+          <p>Medallion warehouse on BigQuery with dbt: partitioned/clustered marts, incremental MERGE fact, Type-2 provider snapshot, custom data-quality gates, and cost guardrails (partition filters, bytes-billed caps).</p>
+          <div class="ptags"><span class="ptag">BigQuery</span><span class="ptag">dbt</span><span class="ptag">GCP</span><span class="ptag">SQL</span></div>
+          <div class="pcard-foot">
+            <a href="https://github.com/adhocpra/Data-Engineering-Projects/tree/main/09-bigquery-medallion" target="_blank" rel="noopener" class="demo-btn" style="text-decoration:none"><i class="fa-solid fa-arrow-up-right-from-square"></i> View the Project</a>
+            <a href="https://github.com/adhocpra/Data-Engineering-Projects/tree/main/09-bigquery-medallion" target="_blank" rel="noopener" class="gh-btn" aria-label="Source on GitHub"><i class="fa-brands fa-github"></i></a>
+          </div>
+        </div>
+      </article>
+
+      <article class="pcard rv" data-cats="pipelines">
+        <div class="pcard-strip grad-d"><span class="picon"><i class="fa-solid fa-brain"></i></span> 10/vector-rag · complete</div>
+        <div class="pcard-body">
+          <h3>Vector Search / RAG Knowledge Base</h3>
+          <p>Retrieval-augmented search over a data-engineering knowledge base: heading-aware chunking, embeddings, vector store, FastAPI cited answers, and a labeled evaluation set. Verified: Recall@3 1.000, MRR 0.978 on 23 questions.</p>
+          <div class="ptags"><span class="ptag">Python</span><span class="ptag">FastAPI</span><span class="ptag">pgvector</span><span class="ptag">Embeddings</span></div>
+          <div class="pcard-foot">
+            <a href="https://github.com/adhocpra/Data-Engineering-Projects/tree/main/10-vector-rag" target="_blank" rel="noopener" class="demo-btn" style="text-decoration:none"><i class="fa-solid fa-arrow-up-right-from-square"></i> View the Project</a>
+            <a href="https://github.com/adhocpra/Data-Engineering-Projects/tree/main/10-vector-rag" target="_blank" rel="noopener" class="gh-btn" aria-label="Source on GitHub"><i class="fa-brands fa-github"></i></a>
           </div>
         </div>
       </article>
